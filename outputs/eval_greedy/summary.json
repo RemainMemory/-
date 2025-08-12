@@ -1,0 +1,11 @@
+{
+  "episodes": 50,
+  "success_rate": 0.0,
+  "avg_episode_steps": 201.0,
+  "avg_collisions_per_ep": 0.0,
+  "avg_path_efficiency": 0.0211,
+  "avg_arrival_steps": 170.21,
+  "arrive_epsilon": 0.05,
+  "collision_radius": 0.05,
+  "note": "Greedy baseline with per-episode fixed optimal assignment."
+}

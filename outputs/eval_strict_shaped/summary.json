@@ -1,0 +1,11 @@
+{
+  "episodes": 50,
+  "success_rate": 0.18,
+  "avg_episode_steps": 365.68,
+  "avg_collisions_per_ep": 1.08,
+  "avg_path_efficiency": 0.0351,
+  "avg_arrival_steps": 188.3,
+  "arrive_epsilon": 0.05,
+  "collision_radius": 0.05,
+  "note": "Per-episode fixed optimal assignment; goals saved aligned to agent_i."
+}

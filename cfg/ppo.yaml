@@ -1,0 +1,30 @@
+algo:
+  gamma: 0.99            # 折扣因子，越接近1越看重长期回报
+  gae_lambda: 0.95       # GAE的λ，0.95常用，权衡偏差/方差
+  clip_ratio: 0.2        # PPO剪切范围ε，一般0.1~0.3
+  lr: 3e-4               # Adam学习率，PPO常用3e-4起步
+  ent_coef: 0.0005         # 熵系数，鼓励探索；过大易发散，过小易早收敛
+  vf_coef: 0.5           # 值函数损失权重，策略/价值的平衡
+  max_grad_norm: 0.5     # 梯度裁剪上限，稳定训练
+
+rollout:
+  steps_per_epoch: 4000  # 每轮收集的总环境步数（所有agents合计）
+  minibatch_size: 4096   # 每次优化的样本数；应≤steps_per_epoch，且能被分片整除更佳
+  update_epochs: 6       # 每轮对同一批数据重复优化的次数（PPO常用3~10）
+  epochs: 50             # 总训练轮数（每轮: 采样→多次更新）
+  seed: 42               # 随机种子，保证可复现
+
+net:
+  hidden_sizes: [128, 128] # MLP隐层宽度；共享参数PPO的常见规模
+
+train_env:
+  n_agents: 3            # 智能体数量（simple_spread默认3）
+  max_cycles: 200        # 单回合最大交互步数（并行环境里每步所有存活agent各一步）
+  local_ratio: 0.5       # 局部奖励占比（0=全局，1=全局+局部偏重局部）
+  continuous_actions: false # 是否连续动作；simple_spread离散更稳
+  seed: 42               # 环境随机种子
+
+log:
+  save_dir: runs/ppo_shared # 日志/权重保存目录
+  save_every: 5          # 每多少个epoch保存一次(checkpoint/metrics)
+  eval_episodes: 10      # 评估回合数，越大方差越小但更耗时

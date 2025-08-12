@@ -1,0 +1,11 @@
+# 任务&环境基础配置（第一步先只放关键项）
+env:
+  n_agents: 3
+  max_cycles: 400
+  local_ratio: 0.5
+  continuous_actions: false   # 设为离散动作
+  seed: 42
+
+task:
+  arrive_epsilon: 0.05        # 成功判定阈值（后续评测会用到）
+  collision_radius: 0.05      # 碰撞半径（后续评测/奖励会用到）
